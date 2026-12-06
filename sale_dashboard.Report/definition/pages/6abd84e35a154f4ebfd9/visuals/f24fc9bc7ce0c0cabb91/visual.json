@@ -56,6 +56,20 @@
               },
               "queryRef": "sales_data.total_transaction",
               "nativeQueryRef": "total_transaction"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sales_data"
+                    }
+                  },
+                  "Property": "ranks"
+                }
+              },
+              "queryRef": "sales_data.ranks",
+              "nativeQueryRef": "ranks"
             }
           ]
         }
@@ -103,6 +117,20 @@
               }
             },
             "Property": "total_transaction"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "134de6dd1b4f007b59b1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "sales_data"
+              }
+            },
+            "Property": "ranks"
           }
         },
         "type": "Advanced"

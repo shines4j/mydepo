@@ -10,6 +10,10 @@ table sales_data
 		formatString: 0
 		lineageTag: ec44b570-1aaa-463a-b016-76c4d4d11294
 
+	measure ranks = RANKX(ALL(customer_details[CUSTOMER_ID]),[total_sales],,DESC)
+		formatString: 0
+		lineageTag: 030dc9db-e126-42d3-8c5c-6b380828c52f
+
 	column TRANSACTION_DATE
 		dataType: dateTime
 		formatString: General Date
