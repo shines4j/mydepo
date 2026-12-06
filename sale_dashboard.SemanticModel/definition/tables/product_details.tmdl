@@ -1,0 +1,41 @@
+table product_details
+	lineageTag: d73a7424-b8a8-4552-b5b5-a761dfac6b7a
+
+	column PRODUCT_ID
+		dataType: string
+		lineageTag: f60da2c9-93a1-4d1d-860f-4949d5b1b8ce
+		summarizeBy: none
+		sourceColumn: PRODUCT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_NAME
+		dataType: string
+		lineageTag: c446549b-b791-4e8c-b29a-5372648a999c
+		summarizeBy: none
+		sourceColumn: PRODUCT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRICE
+		dataType: double
+		lineageTag: 6d166a11-6eb3-4da4-92bd-8ded33a9808e
+		summarizeBy: none
+		sourceColumn: PRICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition product_details = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database("localhost:1539/orcl", [HierarchicalNavigation=true, Query="select * from products_details"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

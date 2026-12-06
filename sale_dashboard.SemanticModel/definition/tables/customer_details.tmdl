@@ -1,0 +1,33 @@
+table customer_details
+	lineageTag: 87fb2404-9eea-4ae5-b262-c0e3145b1cb0
+
+	column CUSTOMER_ID
+		dataType: double
+		lineageTag: 08c92425-e9d6-4864-9c83-fdff00d34816
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: 24d0cc0f-9529-45a5-bba8-c141366a5274
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer_details = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database("localhost:1539/orcl", [HierarchicalNavigation=true, Query="select * from customer_details"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

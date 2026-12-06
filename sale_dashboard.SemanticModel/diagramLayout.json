@@ -1,0 +1,61 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.38305001469371,
+            "y": -46.844697959845462
+          },
+          "nodeIndex": "customer_details",
+          "nodeLineageTag": "87fb2404-9eea-4ae5-b262-c0e3145b1cb0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -28.859587180247175
+          },
+          "nodeIndex": "product_details",
+          "nodeLineageTag": "d73a7424-b8a8-4552-b5b5-a761dfac6b7a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 356.20156119318523,
+            "y": 186
+          },
+          "nodeIndex": "sales_data",
+          "nodeLineageTag": "1d6c04d1-64ce-4db3-8259-b186196a7ea2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

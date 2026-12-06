@@ -1,0 +1,8 @@
+relationship AutoDetected_6af599c5-1aa9-4588-9336-df8bac75ddbf
+	fromColumn: sales_data.CUSTOMER_ID
+	toColumn: customer_details.CUSTOMER_ID
+
+relationship AutoDetected_bd4c49ad-b28d-4761-9ce1-47e41227d8b1
+	fromColumn: sales_data.PRODUCT_ID
+	toColumn: product_details.PRODUCT_ID
+

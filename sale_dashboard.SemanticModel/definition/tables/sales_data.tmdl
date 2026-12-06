@@ -1,0 +1,71 @@
+table sales_data
+	lineageTag: 1d6c04d1-64ce-4db3-8259-b186196a7ea2
+
+	measure total_sales = sum(sales_data[SALES_AMOUNT])
+		lineageTag: 78eb61a8-24e2-424b-badd-3b29ecfebe20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_transaction = count(sales_data[TRANSACTION_DATE])
+		formatString: 0
+		lineageTag: ec44b570-1aaa-463a-b016-76c4d4d11294
+
+	column TRANSACTION_DATE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5466419f-e197-45f7-8e54-c2c906478317
+		summarizeBy: none
+		sourceColumn: TRANSACTION_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_ID
+		dataType: double
+		lineageTag: d783ea74-031f-4162-95fd-62f67d1f38b1
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCT_ID
+		dataType: string
+		lineageTag: 0440b0f8-eb33-4939-97a4-f4d3ab3c3ec7
+		summarizeBy: none
+		sourceColumn: PRODUCT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTY
+		dataType: double
+		lineageTag: 36539cf0-6c8c-40fb-a4c3-a815f2c90884
+		summarizeBy: sum
+		sourceColumn: QTY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALES_AMOUNT
+		dataType: double
+		lineageTag: 22070f00-17b9-433f-8921-21fc8441ca47
+		summarizeBy: sum
+		sourceColumn: SALES_AMOUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition sales_data = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database("localhost:1539/orcl", [HierarchicalNavigation=true, Query="select * from sales_data"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

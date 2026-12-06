@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f24fc9bc7ce0c0cabb91",
+  "position": {
+    "x": 16.048632218844986,
+    "y": 135.68389057750761,
+    "z": 0,
+    "height": 465.41033434650456,
+    "width": 472.70516717325228,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "customer_details"
+                    }
+                  },
+                  "Property": "CUSTOMER_NAME"
+                }
+              },
+              "queryRef": "customer_details.CUSTOMER_NAME",
+              "nativeQueryRef": "CUSTOMER_NAME"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sales_data"
+                    }
+                  },
+                  "Property": "total_sales"
+                }
+              },
+              "queryRef": "sales_data.total_sales",
+              "nativeQueryRef": "total_sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sales_data"
+                    }
+                  },
+                  "Property": "total_transaction"
+                }
+              },
+              "queryRef": "sales_data.total_transaction",
+              "nativeQueryRef": "total_transaction"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b3d2dec084a16b1546cd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "customer_details"
+              }
+            },
+            "Property": "CUSTOMER_NAME"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3ad4a38758c39286ce0e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "sales_data"
+              }
+            },
+            "Property": "total_sales"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3ad7846546eee778ef4e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "sales_data"
+              }
+            },
+            "Property": "total_transaction"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
